@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>สมัครสมาชิกนักศึกษา</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: #17243b;
+      background: #94c2ff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      padding: 48px 20px;
+    }
+
+    .container {
+      width: min(100%, 900px);
+      margin: 0 auto;
+    }
+
+    .heading {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .heading h1 {
+      margin: 0 0 8px;
+      color: #183b72;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+    }
+
+    .heading p {
+      margin: 0;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .card {
+      padding: clamp(20px, 5vw, 40px);
+      border: 1px solid #e3eaf3;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 16px 42px rgb(27 55 95 / 8%);
+    }
+
+    .notice {
+      margin: 0 0 28px;
+      padding: 13px 16px;
+      border: 1px solid #d5e5ff;
+      border-radius: 10px;
+      background: #f1f7ff;
+      color: #315682;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    fieldset {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    fieldset + fieldset {
+      margin-top: 30px;
+      padding-top: 26px;
+      border-top: 1px solid #e8edf4;
+    }
+
+    legend {
+      width: 100%;
+      margin-bottom: 18px;
+      color: #183b72;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus {
+      border-color: #3478d4;
+      outline: 0;
+      box-shadow: 0 0 0 3px rgb(52 120 212 / 16%);
+    }
+
+    .hint {
+      color: #718096;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 30px;
+    }
+
+    button {
+      min-height: 48px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 9px;
+      background: #245db2;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: #194b95;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #8bb9f4;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 28px 14px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .actions button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="heading">
+      <h1>สมัครสมาชิกนักศึกษา</h1>
+      <p>กรอกข้อมูลนักศึกษาให้ครบถ้วน เพื่อลงทะเบียนเข้าระบบ</p>
+    </header>
+
+    <section class="card" aria-label="แบบฟอร์มสมัครสมาชิก">
+      <p class="notice">
+        รหัสนักศึกษาจะถูกสร้างโดยระบบฐานข้อมูลอัตโนมัติ
+        แบบฟอร์มนี้จัดเตรียมชื่อฟิลด์ตามตาราง <code>student_info</code>
+      </p>
+
+      <form action="register_save.php" method="post">
+        <fieldset>
+          <legend>ข้อมูลส่วนบุคคล</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="national_id">เลขประจำตัวประชาชน</label>
+              <input id="national_id" name="national_id" type="text"
+                inputmode="numeric" autocomplete="off" maxlength="13"
+                pattern="[0-9]{13}" placeholder="กรอกตัวเลข 13 หลัก">
+              <span class="hint">กรอกเฉพาะตัวเลข 13 หลัก</span>
+            </div>
+            <div class="field">
+              <label for="Name_th">ชื่อ-นามสกุล (ภาษาไทย)</label>
+              <input id="Name_th" name="Name_th" type="text"
+                autocomplete="name" maxlength="100" placeholder="เช่น สมชาย ใจดี" required>
+            </div>
+            <div class="field">
+              <label for="Name_en">ชื่อ-นามสกุล (ภาษาอังกฤษ)</label>
+              <input id="Name_en" name="Name_en" type="text"
+                maxlength="100" placeholder="เช่น Somchai Jaidee">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>ข้อมูลการศึกษา</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="faculy">คณะ</label>
+              <input id="faculy" name="faculy" type="text" maxlength="255">
+            </div>
+            <div class="field">
+              <label for="center">ศูนย์</label>
+              <input id="center" name="center" type="text" maxlength="150">
+            </div>
+            <div class="field">
+              <label for="major">สาขาวิชา</label>
+              <input id="major" name="major" type="text" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="minor">วิชาโท</label>
+              <input id="minor" name="minor" type="text" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="degree_level">ระดับการศึกษา</label>
+              <input id="degree_level" name="degree_level" type="text" maxlength="10"
+                placeholder="เช่น ปริญญาตรี">
+            </div>
+            <div class="field">
+              <label for="degree_name">ชื่อปริญญา</label>
+              <input id="degree_name" name="degree_name" type="text" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="admit_year">ปีการศึกษาที่เข้า</label>
+              <input id="admit_year" name="admit_year" type="number" step="1"
+                inputmode="numeric" placeholder="เช่น 2569">
+            </div>
+            <div class="field">
+              <label for="student_status">สถานภาพ</label>
+              <input id="student_status" name="student_status" type="text" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="admission_type">วิธีรับเข้า</label>
+              <input id="admission_type" name="admission_type" type="text" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="graduation_date">วันจบการศึกษา</label>
+              <input id="graduation_date" name="graduation_date" type="number"
+                step="1" inputmode="numeric" placeholder="เช่น 25731231">
+              <span class="hint">ระบุเป็นตัวเลขรูปแบบ YYYYMMDD ตามชนิดข้อมูลในฐานข้อมูล</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>ประวัติการศึกษาและอาจารย์ที่ปรึกษา</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="prev_education_level">วุฒิก่อนเข้ารับการศึกษา</label>
+              <input id="prev_education_level" name="prev_education_level"
+                type="text" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="prev_school_name">จบการศึกษาจาก</label>
+              <input id="prev_school_name" name="prev_school_name"
+                type="text" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="advisor_id">อาจารย์ที่ปรึกษา</label>
+              <input id="advisor_id" name="advisor_id" type="text" maxlength="100">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">ส่งข้อมูลสมัครสมาชิก</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
